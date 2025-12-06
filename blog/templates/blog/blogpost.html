@@ -1,0 +1,235 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog Post</title>
+  <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+  <style>
+    .blog-comments {
+      max-width: 100vmin;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border-radius: 10px;
+    }
+    .user-comments{
+      max-width: 80vmin;
+      padding: 2vmin;
+      
+      border-radius: 10px;
+    }
+    .user-imag{
+      display: flex;
+    }
+    .user-imag h2{
+      margin-left: 1vmin;
+      margin-top: 1vmin;
+
+    }
+    .user-imag img{
+      width: 7vmin;
+      border-radius: 5vmin;
+    }
+    .comment{
+      background-color: rgb(241, 241, 241);
+      max-width: 70vmin;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      border-radius: 1vmin;
+      
+      padding: 2vmin;
+    }
+    #comment-button{
+      background-color: blue;
+      padding: 1.5vmin;
+      margin-top: 1vmin;
+      font-size: 2vmin;
+      border-radius: 2vmin;
+      border: none;
+      font-family: sans-serif;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+    }
+    #replies{
+      background-color: blue;
+      padding: 1.5vmin;
+      margin-top: 1vmin;
+      font-size: 2vmin;
+      border-radius: 2vmin;
+      border: none;
+      font-family: sans-serif;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+    }
+    #reply{
+      background-color: blue;
+      padding: 1.5vmin;
+      margin-top: 1vmin;
+      font-size: 2vmin;
+      border-radius: 2vmin;
+      border: none;
+      font-family: sans-serif;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+    }
+    .reply-comments{
+      margin-left: 2vmin;
+      margin-top: 2vmin;
+    }
+    .reply-user{
+      display: flex;
+    }
+    .reply-user img{
+      width: 6vmin;
+      border-radius: 5vmin;
+    }
+    .reply-user h3{
+      margin-top: 1vmin;
+      margin-left: 1vmin;
+    }
+    .reply-comment{
+      background-color: rgb(235, 230, 230);
+      border-radius: 2vmin;
+      padding: 2vmin;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+    .replies-commenting{
+      position: absolute;
+      visibility: hidden;
+    }
+
+  </style>
+</head>
+<body>
+  <nav>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blogs</a></li>
+        {% if user.is_authenticated %}
+        <form action="/search/" method="post" id="searchbar">
+          {% csrf_token %}
+            <input name="query" type="text" placeholder="Search here..">
+            <button type="submit">Search</button>
+        </form>
+        <select id="tit">
+          <option>Welcome {{request.user}}</option>
+          <option>Logout</option>
+        </select>
+        {% else %}
+        <div class="buttons">
+            <button id="si" onclick="window.location.href='/login/'">LogIn</button>
+            <button id="si" onclick="window.location.href='/sign/'">SignUp</button>
+        </div>
+        {% endif %}
+  </nav>
+    <br>
+  <br>
+  {% if user.is_authenticated %}
+  <div class="blog-container" style="max-width: 100vmin;">
+    <h1 class="blog-title" style="text-decoration: underline;">{{post.title}}</h1>
+    <br>
+    <br>
+    <div class="blog-meta">By {{post.username}} | {{post.date}}</div>
+    <div class="blog-content">
+      <p>{{post.desc}}</p>
+    </div>
+  </div>
+  <div class="blog-comments">
+    <h1 style="text-align: left;">Comments ({{comment_count}})</h1>
+    <br>
+    <form action="/blog/blogpost-{{id}}/" method="post">
+      {% csrf_token %}
+    <textarea style="width: 700px; padding: 1vmin; height: 132px; font-size: 20px;" name="comment-box" placeholder="Comment here..."></textarea>
+    <br>
+    <button type="submit" id="comment-button">Comment</button>
+    </form>
+    <br>
+    <br>
+    
+    {% for i in blogcom %}
+    
+    <div class="user-comments">
+      <div class="user-imag">
+        <img src="{% static 'blog/12.jpeg' %}">
+        <h2 style="text-align: left;">{{i.username}}</h2>
+
+      </div>
+      <br>
+      <div class="comment">
+        
+        <p>{{i.user_comment}}</p>
+        <br>
+        <button id="replies">Replies(0)</button>
+        <div class="replies-commenting">
+          <br>
+          <form action="/blog/blogpost-{{id}}/" method="post">
+            {% csrf_token %}
+          <input style="width: 65vmin;" name="reply-box" type="text" placeholder="Reply the comment..">
+          <button id="reply" name="rly" value="{{i.id}}" type="submit">reply</button>
+          </form>
+          <br>
+          <br>
+          
+          {% for j in blog_replies %}
+          {% if i.id == j.comment_number %}
+          <div class="reply-comments">
+            <div class="reply-user">
+              <img src="{% static 'blog/12.jpeg' %}">
+              <h3>{{j.username}}</h3>
+            </div>
+            <br>
+            <div class="reply-comment">
+              <p>{{j.user_comment}}</p>
+            </div>
+          </div>
+          {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+
+    </div>
+    
+    {% endfor %}
+    
+
+  {% else %}
+  <h1 style="text-align: center; font-size: 40px;">Please Login First</h1>
+  <div class="body">
+        <form id="logs" action="/login/" method="post">
+        {% csrf_token %}
+        <h1>Login</h1>
+        <br>
+        <label>Username</label>
+        <br>
+        <input type="text" name="loganame" placeholder="Enter your username">
+        <br>
+        <br>
+        <label>Password</label>
+        <br>
+        <input type="text" name="logapass" placeholder="Enter your password">
+        <br>
+        <br>
+        <br>
+        <div class="sub">
+            <button id="sign" type="submit">login</button>
+        </div>
+        
+        </form>
+  </div>
+  
+  {% endif %}
+  <script src="{% static 'blog/js/blogpsot.js' %}"></script>
+  <script>
+    const products={{reply_ghost|safe}}
+    let repliesed=document.querySelectorAll("#replies")
+    console.log(repliesed)
+    for (let i=0;i<repliesed.length;i++){
+      repliesed[i].innerHTML=`Replies (${products[i]})`
+    }
+  </script>
+
+</body>
+</html>

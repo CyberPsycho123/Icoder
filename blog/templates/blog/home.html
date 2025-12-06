@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'blog/css/home.css' %}">
+    
+</head>
+<body>
+  
+    <nav>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blogs</a></li>
+        {% if user.is_authenticated %}
+        <select id="tit">
+          <option>Welcome {{request.user}}</option>
+          <option>Logout</option>
+        </select>
+        {% else %}
+        <div class="buttons">
+            <button id="si" onclick="window.location.href='/login/'">LogIn</button>
+            <button id="si" onclick="window.location.href='/sign/'">SignUp</button>
+        </div>
+
+        {% endif %}
+    </nav>
+  <div class="hero">
+    <h1>Welcome to My Blog</h1>
+    <p>Your journey into learning and discovery starts here.</p>
+    <a href="/blog/">Get Started</a>
+  </div>
+
+  <div class="explore" id="explore">
+    <h2>Explore New Things</h2>
+    <p>Discover new topics, improve your skills, and stay inspired. From coding and design to tech insights, this is where the learning begins.</p>
+  </div>
+  <script src="{% static 'blog/js/logout.js' %}"></script>
+
+</body>
+</html>

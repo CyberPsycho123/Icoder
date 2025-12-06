@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog Post</title>
+  <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+</head>
+<body>
+  <nav>
+        <li><a href="/">Home</a></li>
+        <li><a href="/blog/">Blogs</a></li>
+        {% if user.is_authenticated %}
+        <form action="/search/" method="post" id="searchbar">
+          {% csrf_token %}
+            <input name="query" type="text" placeholder="Search here..">
+            <button type="submit">Search</button>
+        </form>
+        <select id="tit">
+          <option>Welcome {{request.user}}</option>
+          <option>Logout</option>
+        </select>
+        {% else %}
+        <div class="buttons">
+            <button id="si" onclick="window.location.href='/login/'">LogIn</button>
+            <button id="si" onclick="window.location.href='/sign/'">SignUp</button>
+        </div>
+        {% endif %}
+  </nav>
+  <br>
+  <br>
+  {% if post %}
+  <h1 style="text-align: center; font-size: 40px;">Search Results</h1>
+  {% else %}
+  <h1 style="text-align: center; font-size: 40px;">No Search Results Found</h1>
+  {% endif %}
+  <br>
+  {% for i in post %}
+  <div class="blog-container">
+    <h1 class="blog-title">{{i.title}}</h1>
+    <div class="blog-meta">By {{i.username}} | {{i.date}}</div>
+    <div class="blog-content">
+      <p>{{i.desc|truncatechars:200}}</p>
+    </div>
+    <button id="read" onclick="window.location.href='/blog/blogpost-{{i.sno}}'">Read more</button>
+  </div>
+  {% endfor %}
+  <script src="{% static 'blog/js/logout.js' %}"></script>
+</body>
+</html>
