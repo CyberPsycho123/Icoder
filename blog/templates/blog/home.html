@@ -4,18 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Icoder</title>
     <link rel="stylesheet" href="{% static 'blog/css/home.css' %}">
     
 </head>
 <body>
   
     <nav>
-        <li><a href="/">Home</a></li>
-        <li><a href="/blog/">Blogs</a></li>
+      <p id="heading">Icoder</p>
         {% if user.is_authenticated %}
         <select id="tit">
-          <option>Welcome {{request.user}}</option>
+          <option>Welcome {{ user.first_name }}</option>
           <option>Logout</option>
         </select>
         {% else %}

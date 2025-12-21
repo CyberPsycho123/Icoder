@@ -14,7 +14,8 @@ def register(request):
         if pass1!=pass2:
             return redirect("/sign/")
     
-        myuser=User.objects.create_user(username,email,pass1)
+        myuser=User.objects.create_user(email,email,pass1)
+        myuser.first_name=username
         myuser.save()
     
 
@@ -36,13 +37,6 @@ def blogs(request):
     posts=Posts.objects.all()
     params={'post':posts}
     return render(request,"blog/blogs.html",params)
-def search(request):
-    if request.method=="POST":
-        query=request.POST.get("query")
-        post=Posts.objects.filter(title__icontains=query)
-        parms={'post':post}
-        return render(request,"blog/search.html",parms)
-    return render(request,"blog/search.html",{"post":[]})
 def logedout(request):
     logout(request)
     return render(request,"blog/login.html")
@@ -50,7 +44,7 @@ def blogpost(request,id):
     if request.method=="POST":
         comment_box=request.POST.get("comment-box")
         reply_boxes=request.POST.get("reply-box")
-        user=request.user
+        user=request.user.first_name
         
         jackpot=id-1
         box_reply=request.POST.get("rly")

@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Blog Post</title>
+  <title>Icoder</title>
   <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
   <style>
     .blog-comments {
@@ -106,16 +106,10 @@
 </head>
 <body>
   <nav>
-        <li><a href="/">Home</a></li>
-        <li><a href="/blog/">Blogs</a></li>
+        <p id="heading">Icoder</p>
         {% if user.is_authenticated %}
-        <form action="/search/" method="post" id="searchbar">
-          {% csrf_token %}
-            <input name="query" type="text" placeholder="Search here..">
-            <button type="submit">Search</button>
-        </form>
         <select id="tit">
-          <option>Welcome {{request.user}}</option>
+          <option>Welcome {{ user.first_name }}</option>
           <option>Logout</option>
         </select>
         {% else %}

@@ -55,6 +55,7 @@ button:active{
 nav{
     background-color: black;
     display: flex;
+    align-items: center;
     padding: 2vmin;
     list-style-type: none;
         
@@ -122,4 +123,11 @@ nav li a{
   border: none;
   outline: none;
   cursor: pointer;
+}
+
+#heading{
+  color: white;
+  font-weight: bold;
+  font-family: sans-serif;
+  font-size: 30px;
 }

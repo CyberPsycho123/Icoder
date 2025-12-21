@@ -15,7 +15,7 @@ nav{
     display: flex;
     padding: 2vmin;
     list-style-type: none;
-        
+    align-items: center;
 }
 nav li{
     color: white;
@@ -137,4 +137,9 @@ body {
   border: none;
   cursor: pointer;
   outline: none;
+}
+#heading{
+  color: white;
+  font-weight: bold;
+  font-size: 30px;
 }
